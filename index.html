@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Šlechta — Správné lyže od člověka, který na nich závodil | Fischer Ski Partner, Jizerské hory</title>
+<meta name="description" content="Obchod se sportovními potřebami a oblečením v Lučanech nad Nisou. Oficiální zastoupení Fischer, specialista na běžecké lyžování. Daniel Šlechta — bývalý závodník se starty ve Světovém poháru, FIS závodech i Marathon Cupu. Tel. 777 821 149.">
+<meta property="og:title" content="Daniel Šlechta — Fischer Ski Partner, Jizerské hory">
+<meta property="og:description" content="Správné lyže od člověka, který na nich závodil. Výběr, servis a konzultace v Lučanech nad Nisou.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B3A4B'/%3E%3Cpath d='M4 26 L14 8 L20 18 L24 12 L30 26 Z' fill='%23F4F8FA'/%3E%3Cpath d='M22 26 L26 19 L30 26 Z' fill='%23CC0000'/%3E%3C/svg%3E">
+
+<!-- Fonty: načítají se z Google Fonts, ale web funguje i offline díky fallback stackům -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SportingGoodsStore",
+  "name": "Daniel Šlechta — Fischer Ski Partner",
+  "description": "Obchod se sportovními potřebami a oblečením. Oficiální zastoupení značky Fischer, specialista na běžecké lyžování.",
+  "telephone": "+420777821149",
+  "email": "slechta.daniel@seznam.cz",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Daniela Šlechty 776",
+    "addressLocality": "Lučany nad Nisou",
+    "postalCode": "468 71",
+    "addressCountry": "CZ"
+  },
+  "sameAs": ["https://www.instagram.com/dan_slechta_fischer_ski"]
+}
+</script>
+
+<style>
+/* ============================================================
+   ZÁKLAD
+   ============================================================ */
+:root{
+  --ink:        #1B3A4B;   /* hluboká lesní modrozelená */
+  --ink-deep:   #122832;   /* tmavší varianta pro pozadí */
+  --ink-soft:   #2C4F63;
+  --snow:       #F4F8FA;   /* alpská bílá */
+  --white:      #FFFFFF;
+  --red:        #CC0000;   /* Fischer červená */
+  --grey:       #5A6E79;
+  --line:       rgba(27,58,75,.14);
+
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", Impact, sans-serif;
+  --body:    "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.65;
+  color:var(--ink);
+  background:var(--snow);
+  -webkit-font-smoothing:antialiased;
+}
+
+img, svg{ display:block; max-width:100%; }
+
+a{ color:inherit; }
+
+.wrap{
+  width:min(1180px, 92%);
+  margin:0 auto;
+}
+
+section{ position:relative; overflow:hidden; }
+
+/* ============================================================
+   TYPOGRAFIE
+   ============================================================ */
+h1, h2, h3, .stat-num{
+  font-family:var(--display);
+  font-weight:800;
+  line-height:1;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+}
+
+.eyebrow{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:clamp(.95rem, 1.4vw, 1.1rem);
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  display:inline-flex;
+  align-items:center;
+  gap:.9em;
+}
+.eyebrow::before{
+  content:"";
+  width:34px; height:3px;
+  background:var(--red);
+  flex:none;
+}
+
+.section-title{
+  font-size:clamp(2.6rem, 6vw, 4.2rem);
+  margin:.35em 0 .5em;
+}
+
+.lead{
+  font-size:clamp(1.05rem, 1.6vw, 1.25rem);
+  max-width:42em;
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+.reveal{
+  opacity:0;
+  transform:translateY(26px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.in{
+  opacity:1;
+  transform:none;
+}
+.reveal.d1{ transition-delay:.1s; }
+.reveal.d2{ transition-delay:.2s; }
+.reveal.d3{ transition-delay:.3s; }
+
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .reveal{ opacity:1; transform:none; transition:none; }
+  .flake{ display:none !important; }
+}
+
+/* ============================================================
+   1. HERO
+   ============================================================ */
+.hero{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  background:linear-gradient(168deg, var(--ink-deep) 0%, var(--ink) 55%, #234A5E 100%);
+  color:var(--snow);
+  isolation:isolate;
+}
+
+/* hory – SVG vrstvy dole */
+.hero-mountains{
+  position:absolute;
+  inset:auto 0 0 0;
+  z-index:0;
+  pointer-events:none;
+}
+.hero-mountains svg{ width:100%; height:auto; }
+
+/* diagonální "stopa" — energie pohybu */
+.hero::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-12%;
+  right:-22%;
+  width:75%;
+  height:140%;
+  background:
+    linear-gradient(115deg,
+      transparent 44%,
+      rgba(244,248,250,.045) 44%, rgba(244,248,250,.045) 47%,
+      transparent 47%,
+      transparent 52%,
+      rgba(244,248,250,.045) 52%, rgba(244,248,250,.045) 55%,
+      transparent 55%);
+  transform:rotate(-4deg);
+  pointer-events:none;
+}
+
+.hero-inner{
+  position:relative;
+  z-index:2;
+  padding:6.5rem 0 11rem;
+}
+
+.hero .eyebrow{ color:rgba(244,248,250,.85); }
+
+.hero h1{
+  font-size:clamp(3.2rem, 9.5vw, 7.6rem);
+  max-width:11em;
+  margin:.3em 0 .35em;
+}
+.hero h1 em{
+  font-style:italic;
+  color:var(--red);
+  -webkit-text-stroke:0;
+}
+
+.hero-sub{
+  font-size:clamp(1.05rem, 1.7vw, 1.3rem);
+  color:rgba(244,248,250,.82);
+  max-width:36em;
+  margin-bottom:2.6rem;
+}
+
+.cta-row{ display:flex; gap:1rem; flex-wrap:wrap; }
+
+.btn{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.25rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none;
+  padding:.9em 2.2em;
+  display:inline-block;
+  transition:transform .18s ease, background .18s ease, color .18s ease, border-color .18s ease;
+}
+.btn:hover{ transform:translateY(-2px); }
+
+.btn-red{
+  background:var(--red);
+  color:var(--white);
+}
+.btn-red:hover{ background:#E00000; }
+
+.btn-ghost{
+  border:2px solid rgba(244,248,250,.45);
+  color:var(--snow);
+}
+.btn-ghost:hover{ border-color:var(--snow); }
+
+/* scroll hint */
+.scroll-hint{
+  position:absolute;
+  z-index:2;
+  left:50%;
+  bottom:1.6rem;
+  transform:translateX(-50%);
+  color:rgba(244,248,250,.55);
+  font-size:.75rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  text-decoration:none;
+  animation:hint 2.4s ease-in-out infinite;
+}
+@keyframes hint{
+  0%,100%{ transform:translate(-50%,0); }
+  50%{ transform:translate(-50%,7px); }
+}
+
+/* sníh */
+.flake{
+  position:absolute;
+  z-index:1;
+  top:-3vh;
+  border-radius:50%;
+  background:rgba(244,248,250,.7);
+  pointer-events:none;
+  animation-name:fall;
+  animation-timing-function:linear;
+  animation-iteration-count:infinite;
+}
+@keyframes fall{
+  to{ transform:translate3d(var(--drift,0), 106vh, 0); }
+}
+
+/* ============================================================
+   2. PROČ DANIEL
+   ============================================================ */
+.why{
+  background:var(--white);
+  padding:7.5rem 0 6rem;
+}
+
+.why-grid{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:4rem;
+  align-items:start;
+}
+
+.why-text p{
+  margin-bottom:1.2em;
+  max-width:36em;
+}
+.why-text p strong{ color:var(--ink); }
+
+.why-quote{
+  border-left:4px solid var(--red);
+  padding:.4em 0 .4em 1.4em;
+  font-size:clamp(1.15rem, 1.8vw, 1.4rem);
+  font-weight:500;
+  line-height:1.45;
+  color:var(--ink);
+  margin-top:2rem;
+}
+
+.sign{
+  margin-top:1.6rem;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.3rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.sign span{
+  display:block;
+  font-family:var(--body);
+  font-weight:400;
+  font-size:.8rem;
+  letter-spacing:.18em;
+  color:var(--grey);
+  text-transform:uppercase;
+  margin-top:.2em;
+}
+
+/* ============================================================
+   STATISTIKY — atletický profil
+   ============================================================ */
+.stats{
+  background:var(--ink-deep);
+  color:var(--snow);
+  padding:6rem 0 6.5rem;
+}
+
+.stats .eyebrow{ color:rgba(244,248,250,.75); }
+
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:0;
+  margin-top:3.5rem;
+}
+
+.stat{
+  padding:0 2rem;
+  border-left:1px solid rgba(244,248,250,.16);
+}
+.stat:first-child{ border-left:none; padding-left:0; }
+
+.stat-num{
+  font-size:clamp(4rem, 7.5vw, 6.5rem);
+  color:var(--white);
+  display:flex;
+  align-items:baseline;
+}
+.stat-num .unit{
+  font-size:.38em;
+  color:var(--red);
+  margin-left:.12em;
+  font-weight:700;
+}
+
+.stat-label{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.15rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  margin-top:.6rem;
+  color:rgba(244,248,250,.95);
+}
+
+.stat-sub{
+  font-size:.85rem;
+  color:rgba(244,248,250,.55);
+  margin-top:.3rem;
+  line-height:1.5;
+}
+
+/* vybrané výsledky — strohá výsledková listina */
+.results{
+  margin-top:4.5rem;
+  border-top:1px solid rgba(244,248,250,.16);
+  padding-top:2.6rem;
+}
+.results-title{
+  font-size:1.45rem;
+  letter-spacing:.14em;
+  color:rgba(244,248,250,.9);
+  margin-bottom:1.2rem;
+}
+.rrow{
+  display:grid;
+  grid-template-columns:5rem 1.1fr 1fr 4.5rem;
+  gap:1rem;
+  align-items:baseline;
+  padding:.8rem 0;
+  border-bottom:1px solid rgba(244,248,250,.09);
+}
+.ryear{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.25rem;
+  color:rgba(244,248,250,.5);
+}
+.rrace{
+  font-weight:600;
+  font-size:.95rem;
+  color:var(--snow);
+}
+.rdisc{
+  font-size:.85rem;
+  color:rgba(244,248,250,.55);
+}
+.rpos{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:2rem;
+  text-align:right;
+  color:var(--white);
+}
+.rpos.podium{ color:var(--red); }
+
+/* ============================================================
+   KATALOG / SORTIMENT
+   ============================================================ */
+.catalog{
+  background:var(--snow);
+  padding:7.5rem 0;
+}
+
+/* filtr kategorií */
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  margin-top:3rem;
+}
+.fbtn{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:1.05rem;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:.5em 1.3em;
+  background:transparent;
+  border:1px solid rgba(27,58,75,.3);
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.fbtn:hover{ border-color:var(--ink); }
+.fbtn.active{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--white);
+}
+
+/* produktové karty */
+.products{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:1.5rem;
+  margin-top:2rem;
+}
+
+.product{
+  background:var(--white);
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.product:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px -22px rgba(18,40,50,.35);
+}
+
+.p-img{
+  aspect-ratio:4/3;
+  background:linear-gradient(165deg, #E7F0F4, #F8FBFC);
+  border-bottom:1px solid var(--line);
+}
+.p-img svg{ width:100%; height:100%; }
+
+.p-body{
+  padding:1.3rem 1.4rem 1.4rem;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+.p-tag{
+  font-size:.68rem;
+  font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--red);
+}
+.p-body h3{
+  font-size:1.45rem;
+  margin:.35rem 0 .4rem;
+}
+.p-body p{
+  font-size:.85rem;
+  color:var(--grey);
+  flex:1;
+}
+.p-foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:.8rem;
+  margin-top:1.1rem;
+}
+.p-price{
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1.45rem;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.p-price small{
+  font-family:var(--body);
+  font-weight:500;
+  font-size:.7rem;
+  color:var(--grey);
+  letter-spacing:.05em;
+  margin-right:.2em;
+}
+.p-cta{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  color:var(--red);
+  border-bottom:2px solid var(--red);
+  white-space:nowrap;
+  transition:color .15s ease, border-color .15s ease;
+}
+.p-cta:hover{ color:var(--ink); border-color:var(--ink); }
+
+/* barevné varianty SVG ilustrací */
+.sk-speedmax   { --base:#122832; --acc:#CC0000; }
+.sk-speedmax-cl{ --base:#1B3A4B; --acc:#CC0000; }
+.sk-rcs        { --base:#2C4F63; --acc:#CC0000; }
+.sk-rcs-cl     { --base:#35596D; --acc:#CC0000; }
+.sk-twinskin   { --base:#1B3A4B; --acc:#CC0000; --skin:rgba(244,248,250,.85); }
+.sk-twinsport  { --base:#2C4F63; --acc:#CC0000; --skin:rgba(244,248,250,.85); }
+.sk-crown      { --base:#35596D; --acc:#1B3A4B; --skin:rgba(244,248,250,.7); }
+.sk-spider     { --base:#122832; --acc:#F4F8FA; --sw:14; }
+.sk-transalp   { --base:#CC0000; --acc:#122832; --sw:14; }
+.bt-speedmax   { --base:#122832; --acc:#CC0000; }
+.bt-rc5        { --base:#1B3A4B; --acc:#CC0000; }
+.bt-comfort    { --base:#2C4F63; --acc:#1B3A4B; }
+.pl-speedmax   { --base:#122832; --acc:#CC0000; }
+.pl-rc3        { --base:#2C4F63; --acc:#1B3A4B; }
+
+.catalog-note{
+  margin-top:3rem;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-left:4px solid var(--red);
+  padding:2rem 2.4rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2rem;
+  flex-wrap:wrap;
+}
+.catalog-note p{
+  max-width:34em;
+  color:var(--grey);
+  font-size:.98rem;
+}
+.catalog-note .btn{ font-size:1.1rem; padding:.8em 1.8em; }
+.btn-ink{
+  background:var(--ink);
+  color:var(--white);
+}
+.btn-ink:hover{ background:var(--ink-soft); }
+
+/* ============================================================
+   3. CO NABÍZÍM
+   ============================================================ */
+.services{
+  background:var(--white);
+  padding:7.5rem 0;
+}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:1.5rem;
+  margin-top:3.5rem;
+}
+
+.card{
+  background:var(--white);
+  border:1px solid var(--line);
+  padding:2.6rem 2.4rem 2.4rem;
+  position:relative;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  top:0; left:0;
+  width:46px; height:4px;
+  background:var(--red);
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 40px -22px rgba(18,40,50,.35);
+}
+
+.card h3{
+  font-size:1.7rem;
+  margin-bottom:.6rem;
+}
+
+.card p{
+  color:var(--grey);
+  font-size:.98rem;
+  max-width:30em;
+}
+
+.card .num{
+  position:absolute;
+  top:1.6rem; right:1.8rem;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:1.1rem;
+  color:rgba(27,58,75,.25);
+  letter-spacing:.08em;
+}
+
+/* ============================================================
+   4. FISCHER PARTNERSTVÍ
+   ============================================================ */
+.fischer{
+  background:var(--ink);
+  color:var(--snow);
+  padding:7rem 0;
+}
+
+.fischer .eyebrow{ color:rgba(244,248,250,.75); }
+
+.fischer-grid{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:4.5rem;
+  align-items:center;
+}
+
+/* typografická značka FISCHER */
+.fischer-mark{
+  font-family:var(--display);
+  font-weight:800;
+  font-style:italic;
+  font-size:clamp(3rem, 6vw, 4.6rem);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--white);
+  line-height:1;
+  display:flex;
+  align-items:center;
+  gap:.25em;
+  white-space:nowrap;
+}
+.fischer-mark .tri{
+  width:.62em; height:.62em;
+  background:var(--red);
+  clip-path:polygon(0 100%, 50% 0, 100% 100%);
+  flex:none;
+}
+.fischer-mark small{
+  display:block;
+  font-family:var(--body);
+  font-style:normal;
+  font-weight:500;
+  font-size:.78rem;
+  letter-spacing:.34em;
+  color:rgba(244,248,250,.6);
+  margin-top:.6em;
+}
+
+.fischer-points{
+  display:grid;
+  gap:1.6rem;
+}
+.fpoint{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:1.1rem;
+  align-items:start;
+}
+.fpoint .dot{
+  width:10px; height:10px;
+  background:var(--red);
+  margin-top:.55em;
+  flex:none;
+}
+.fpoint h3{
+  font-size:1.35rem;
+  margin-bottom:.25rem;
+  letter-spacing:.06em;
+}
+.fpoint p{
+  color:rgba(244,248,250,.75);
+  font-size:.95rem;
+  max-width:36em;
+}
+
+/* ============================================================
+   5. KONTAKT
+   ============================================================ */
+.contact{
+  background:var(--white);
+  padding:7.5rem 0 6.5rem;
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4rem;
+  margin-top:3rem;
+  align-items:stretch;
+}
+
+.contact-list{
+  display:grid;
+  gap:1.9rem;
+  align-content:start;
+}
+
+.citem{
+  display:grid;
+  gap:.2rem;
+}
+.citem .clabel{
+  font-family:var(--display);
+  font-weight:600;
+  font-size:.95rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--grey);
+}
+.citem .cvalue{
+  font-size:clamp(1.1rem, 1.7vw, 1.35rem);
+  font-weight:600;
+  text-decoration:none;
+  width:fit-content;
+}
+a.cvalue{
+  border-bottom:2px solid transparent;
+  transition:border-color .15s ease, color .15s ease;
+}
+a.cvalue:hover{
+  color:var(--red);
+  border-color:var(--red);
+}
+
+/* stylizovaná mapová karta — funguje offline, odkazuje na Google Maps */
+.map-card{
+  position:relative;
+  background:linear-gradient(160deg, var(--ink-deep), var(--ink-soft));
+  color:var(--snow);
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  min-height:340px;
+  padding:2.4rem;
+  text-decoration:none;
+  overflow:hidden;
+  transition:transform .25s ease;
+}
+.map-card:hover{ transform:translateY(-4px); }
+.map-card svg{
+  position:absolute;
+  inset:0;
+  width:100%; height:100%;
+  opacity:.5;
+}
+.map-card .pin{
+  position:absolute;
+  top:34%; left:54%;
+  width:18px; height:18px;
+  background:var(--red);
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  box-shadow:0 0 0 6px rgba(204,0,0,.25);
+}
+.map-card .map-label{
+  position:relative;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.5rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+}
+.map-card .map-sub{
+  position:relative;
+  font-size:.85rem;
+  color:rgba(244,248,250,.7);
+}
+.map-card .map-cta{
+  position:relative;
+  margin-top:1rem;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:1.05rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--white);
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+}
+.map-card .map-cta::after{
+  content:"→";
+  color:var(--red);
+  transition:transform .2s ease;
+}
+.map-card:hover .map-cta::after{ transform:translateX(5px); }
+
+/* ============================================================
+   PATIČKA
+   ============================================================ */
+footer{
+  background:var(--ink-deep);
+  color:rgba(244,248,250,.55);
+  padding:2.2rem 0;
+  font-size:.82rem;
+}
+.foot-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  flex-wrap:wrap;
+}
+footer a{
+  color:rgba(244,248,250,.8);
+  text-decoration:none;
+}
+footer a:hover{ color:var(--white); }
+
+/* ============================================================
+   RESPONSIVITA
+   ============================================================ */
+@media (max-width: 980px){
+  .stats-grid{ grid-template-columns:repeat(2, 1fr); gap:3rem 0; }
+  .stat:nth-child(3){ border-left:none; padding-left:0; }
+  .why-grid{ grid-template-columns:1fr; gap:2.5rem; }
+  .fischer-grid{ grid-template-columns:1fr; gap:3rem; }
+}
+
+@media (max-width: 1100px){
+  .products{ grid-template-columns:repeat(3, 1fr); }
+}
+
+@media (max-width: 860px){
+  .products{ grid-template-columns:repeat(2, 1fr); }
+}
+
+@media (max-width: 680px){
+  .services-grid{ grid-template-columns:1fr; }
+  .contact-grid{ grid-template-columns:1fr; gap:2.5rem; }
+  .stats-grid{ grid-template-columns:1fr; gap:2.6rem; }
+  .stat{ border-left:none; padding:0; }
+  .hero-inner{ padding:5.5rem 0 9rem; }
+  .btn{ width:100%; text-align:center; }
+  .p-body{ padding:1rem 1rem 1.1rem; }
+  .p-body h3{ font-size:1.25rem; }
+  .p-price{ font-size:1.25rem; }
+  .rrow{
+    grid-template-columns:3.4rem 1fr 3.4rem;
+    row-gap:.1rem;
+  }
+  .rdisc{ grid-column:2; }
+  .rpos{ grid-column:3; grid-row:1 / span 2; align-self:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- knihovna SVG ilustrací produktů (barvy se řídí CSS proměnnými karty) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-ski" viewBox="0 0 200 150">
+    <path d="M24 62 h140 q14 0 20 -10" stroke="var(--base,#122832)" style="stroke-width:var(--sw,10)" stroke-linecap="round" fill="none"/>
+    <path d="M124 62 h28" stroke="var(--acc,#CC0000)" style="stroke-width:var(--sw,10)" fill="none"/>
+    <rect x="86" y="49" width="16" height="8" rx="2" fill="var(--acc,#CC0000)"/>
+    <path d="M34 62 h40" stroke="rgba(244,248,250,.4)" stroke-width="2"/>
+    <path d="M58 68 h54" stroke="var(--skin,transparent)" stroke-width="3" stroke-dasharray="5 4"/>
+    <path d="M16 94 h140 q14 0 20 -10" stroke="var(--base,#122832)" style="stroke-width:var(--sw,10)" stroke-linecap="round" fill="none"/>
+    <path d="M116 94 h28" stroke="var(--acc,#CC0000)" style="stroke-width:var(--sw,10)" fill="none"/>
+    <rect x="78" y="81" width="16" height="8" rx="2" fill="var(--acc,#CC0000)"/>
+    <path d="M26 94 h40" stroke="rgba(244,248,250,.4)" stroke-width="2"/>
+    <path d="M50 100 h54" stroke="var(--skin,transparent)" stroke-width="3" stroke-dasharray="5 4"/>
+  </symbol>
+
+  <symbol id="i-boot" viewBox="0 0 200 150">
+    <path d="M62 112 V70 q0 -12 12 -12 h26 q9 0 12 9 l7 20 q3 8 11 10 l20 5 q11 3 11 13 v4 q0 7 -7 7 H69 q-7 0 -7 -7 Z" fill="var(--base,#122832)"/>
+    <rect x="56" y="121" width="106" height="7" rx="3.5" fill="var(--acc,#CC0000)"/>
+    <circle cx="82" cy="74" r="2.6" fill="#F4F8FA"/>
+    <circle cx="86" cy="84" r="2.6" fill="#F4F8FA"/>
+    <circle cx="90" cy="94" r="2.6" fill="#F4F8FA"/>
+  </symbol>
+
+  <symbol id="i-pole" viewBox="0 0 200 150">
+    <line x1="92" y1="16" x2="74" y2="126" stroke="var(--base,#122832)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="108" y1="16" x2="126" y2="126" stroke="var(--base,#122832)" stroke-width="5" stroke-linecap="round"/>
+    <line x1="92" y1="16" x2="88" y2="42" stroke="var(--acc,#CC0000)" stroke-width="9" stroke-linecap="round"/>
+    <line x1="108" y1="16" x2="112" y2="42" stroke="var(--acc,#CC0000)" stroke-width="9" stroke-linecap="round"/>
+    <line x1="70" y1="120" x2="86" y2="113" stroke="var(--acc,#CC0000)" stroke-width="4" stroke-linecap="round"/>
+    <line x1="130" y1="120" x2="114" y2="113" stroke="var(--acc,#CC0000)" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="i-jacket" viewBox="0 0 200 150">
+    <path d="M78 36 L52 50 40 86 58 92 66 74 V120 H134 V74 l8 18 18 -6 -12 -36 -26 -14 q-11 9 -22 9 t-22 -9 Z" fill="var(--base,#1B3A4B)"/>
+    <path d="M100 45 V120" stroke="#F4F8FA" stroke-width="2.5"/>
+    <path d="M66 96 h68" stroke="var(--acc,#CC0000)" stroke-width="6"/>
+  </symbol>
+
+  <symbol id="i-wax" viewBox="0 0 200 150">
+    <rect x="58" y="50" width="84" height="56" rx="7" fill="var(--base,#122832)"/>
+    <rect x="58" y="62" width="84" height="14" fill="var(--acc,#CC0000)"/>
+    <text x="100" y="97" text-anchor="middle" font-family="Arial, sans-serif" font-weight="bold" font-size="13" letter-spacing="3" fill="#F4F8FA">GLIDE</text>
+    <path d="M64 116 h72" stroke="rgba(27,58,75,.25)" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ============================================================
+     1. HERO
+     ============================================================ -->
+<section class="hero" id="domu">
+  <div id="snow" aria-hidden="true"></div>
+
+  <div class="wrap hero-inner">
+    <span class="eyebrow">Lučany nad Nisou · Jizerské hory · Fischer Ski Partner</span>
+    <h1>Správné lyže od člověka,<br>který na nich <em>závodil.</em></h1>
+    <p class="hero-sub">
+      Jmenuji se Daniel Šlechta. Závodil jsem v šesti zemích Evropy —
+      od Světového poháru přes FIS závody po Marathon Cup. Dnes tu zkušenost
+      předávám dál: pomůžu vám vybrat, seřídit a pochopit lyže,
+      na kterých pojedete vy.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-red" href="mailto:slechta.daniel@seznam.cz">Napište mi</a>
+      <a class="btn btn-ghost" href="tel:+420777821149">777 821 149</a>
+    </div>
+  </div>
+
+  <div class="hero-mountains" aria-hidden="true">
+    <svg viewBox="0 0 1440 280" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,280 L0,190 L210,90 L360,170 L520,60 L700,180 L880,80 L1060,190 L1230,110 L1440,200 L1440,280 Z" fill="#0E2029" opacity=".55"/>
+      <path d="M0,280 L0,230 L160,150 L330,215 L540,120 L760,225 L950,140 L1160,230 L1320,170 L1440,235 L1440,280 Z" fill="#0B1A22"/>
+      <path d="M520,60 L560,88 L540,86 L520,100 L495,82 L480,88 Z" fill="#F4F8FA" opacity=".85"/>
+      <path d="M880,80 L915,105 L897,102 L878,118 L856,100 L843,106 Z" fill="#F4F8FA" opacity=".7"/>
+    </svg>
+  </div>
+
+  <a class="scroll-hint" href="#proc" aria-label="Posunout dolů">↓ scroll</a>
+</section>
+
+<!-- ============================================================
+     2. PROČ DANIEL
+     ============================================================ -->
+<section class="why" id="proc">
+  <div class="wrap">
+    <span class="eyebrow reveal">Proč zrovna já</span>
+    <h2 class="section-title reveal">Nevybírám lyže<br>podle katalogu.</h2>
+
+    <div class="why-grid">
+      <div class="why-text reveal d1">
+        <p>
+          Začínal jsem na juniorském mistrovství světa ve švédském Gällivare.
+          Startoval jsem ve Světovém poháru v Novém Městě na Moravě, vyhrál
+          FIS závod ve Szklarske Porębě a jezdil maratony v Norsku i Německu.
+          Vím, jak se lyže chová ve stoupání na třicátém kilometru, co udělá
+          špatně zvolená tvrdost se skluzem a proč na detailech v servisu
+          záleží víc, než si většina lidí myslí.
+        </p>
+        <p>
+          <strong>Když vám něco doporučím, není to věta z letáku.</strong>
+          Je to zkušenost, kterou jsem si odjezdil — kilometr po kilometru,
+          závod po závodu.
+        </p>
+        <p>
+          Nepotřebuju vám prodat nejdražší model. Potřebuju, abyste odjeli
+          na lyžích, které vám opravdu sednou. Protože jedině tak se vrátíte.
+        </p>
+        <div class="sign">
+          Daniel Šlechta
+          <span>bývalý závodník · Fischer Ski Partner</span>
+        </div>
+      </div>
+
+      <div class="reveal d2">
+        <p class="why-quote">
+          „Rozdíl mezi dobrou a špatnou lyží nepoznáte v obchodě.
+          Poznáte ho po dvaceti kilometrech. Já ho poznám předem.“
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATISTIKY — závodní profil
+     ============================================================ -->
+<section class="stats" id="vysledky">
+  <div class="wrap">
+    <span class="eyebrow reveal">Závodní profil</span>
+
+    <div class="stats-grid">
+      <div class="stat reveal">
+        <div class="stat-num"><span data-count="1">0</span><span class="unit">.</span></div>
+        <div class="stat-label">místo · FIS</div>
+        <div class="stat-sub">Szklarska Poręba 2007 · intervalový start</div>
+      </div>
+
+      <div class="stat reveal d1">
+        <div class="stat-num"><span data-count="7">0</span><span class="unit">×</span></div>
+        <div class="stat-label">Světový pohár</div>
+        <div class="stat-sub">Nové Město na Moravě · 2003–2005</div>
+      </div>
+
+      <div class="stat reveal d2">
+        <div class="stat-num"><span class="unit" style="margin:0 .12em 0 0">TOP</span><span data-count="12">0</span></div>
+        <div class="stat-label">Marathon Cup</div>
+        <div class="stat-sub">Oberammergau, Německo · 2005</div>
+      </div>
+
+      <div class="stat reveal d3">
+        <div class="stat-num"><span data-count="6">0</span></div>
+        <div class="stat-label">zemí</div>
+        <div class="stat-sub">Norsko · Švédsko · Německo · Rakousko · Polsko · Česko</div>
+      </div>
+    </div>
+
+    <div class="results reveal">
+      <h3 class="results-title">Vybrané výsledky</h3>
+
+      <div class="rrow">
+        <span class="ryear">2007</span>
+        <span class="rrace">Szklarska Poręba, Polsko</span>
+        <span class="rdisc">FIS · intervalový start</span>
+        <span class="rpos podium">1.</span>
+      </div>
+      <div class="rrow">
+        <span class="ryear">2007</span>
+        <span class="rrace">Szklarska Poręba, Polsko</span>
+        <span class="rdisc">FIS · stíhací závod</span>
+        <span class="rpos podium">3.</span>
+      </div>
+      <div class="rrow">
+        <span class="ryear">2004</span>
+        <span class="rrace">Nové Město na Moravě</span>
+        <span class="rdisc">FIS · sprint</span>
+        <span class="rpos podium">2.</span>
+      </div>
+      <div class="rrow">
+        <span class="ryear">2006</span>
+        <span class="rrace">Jablonec nad Nisou</span>
+        <span class="rdisc">FIS · intervalový start</span>
+        <span class="rpos podium">3.</span>
+      </div>
+      <div class="rrow">
+        <span class="ryear">2005</span>
+        <span class="rrace">Oberammergau, Německo</span>
+        <span class="rdisc">Marathon Cup</span>
+        <span class="rpos">12.</span>
+      </div>
+      <div class="rrow">
+        <span class="ryear">2008</span>
+        <span class="rrace">Rena–Lillehammer, Norsko</span>
+        <span class="rdisc">Marathon Cup · 54 km</span>
+        <span class="rpos">22.</span>
+      </div>
+      <div class="rrow">
+        <span class="ryear">1995</span>
+        <span class="rrace">Gällivare, Švédsko</span>
+        <span class="rdisc">MS juniorů · intervalový start</span>
+        <span class="rpos">29.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3. CO NABÍZÍM
+     ============================================================ -->
+<section class="services" id="nabidka">
+  <div class="wrap">
+    <span class="eyebrow reveal">Co nabízím</span>
+    <h2 class="section-title reveal">Od výběru<br>po první stopu.</h2>
+
+    <div class="services-grid">
+      <div class="card reveal">
+        <span class="num">01</span>
+        <h3>Výběr správných lyží</h3>
+        <p>
+          Běžky — klasika i skate, skialpinismus, vybavení pro začátečníky
+          i závodníky. Vybírám podle vaší postavy, techniky a terénu,
+          kam opravdu jezdíte. Ne podle toho, co je zrovna skladem.
+        </p>
+      </div>
+
+      <div class="card reveal d1">
+        <span class="num">02</span>
+        <h3>Seřízení a servis</h3>
+        <p>
+          Montáž a seřízení vázání, příprava skluznice, vosky.
+          Lyže připravená tak, jak jsem si je připravoval na závody —
+          protože jinak to neumím.
+        </p>
+      </div>
+
+      <div class="card reveal d2">
+        <span class="num">03</span>
+        <h3>Osobní konzultace</h3>
+        <p>
+          Žádný formulář, žádný chatbot. Přijďte do Lučan, zavolejte
+          nebo napište. Probereme, co potřebujete, a najdeme řešení —
+          i kdyby to znamenalo, že vám nic neprodám.
+        </p>
+      </div>
+
+      <div class="card reveal d3">
+        <span class="num">04</span>
+        <h3>Fischer Ski sortiment</h3>
+        <p>
+          Jako oficiální partner mám přímý přístup k aktuální nabídce
+          Fischer — od rekreačních modelů po závodní speciály,
+          včetně bot a holí.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     KATALOG / SORTIMENT
+     ============================================================ -->
+<section class="catalog" id="katalog">
+  <div class="wrap">
+    <span class="eyebrow reveal">Sortiment</span>
+    <h2 class="section-title reveal">Katalog.</h2>
+    <p class="lead reveal d1">
+      Vybrané modely z aktuální kolekce Fischer. Kompletní sortiment —
+      včetně sportovního oblečení a doplňků — najdete v obchodě v Lučanech.
+    </p>
+
+    <div class="filter-bar reveal d1" role="group" aria-label="Filtr kategorií">
+      <button class="fbtn active" data-filter="all">Vše</button>
+      <button class="fbtn" data-filter="zavodni">Závodní</button>
+      <button class="fbtn" data-filter="sport">Sport &amp; turistika</button>
+      <button class="fbtn" data-filter="back">Backcountry &amp; skialp</button>
+      <button class="fbtn" data-filter="vybaveni">Boty &amp; hole</button>
+      <button class="fbtn" data-filter="doplnky">Oblečení &amp; servis</button>
+    </div>
+
+    <div class="products reveal d2">
+
+      <article class="product" data-cat="zavodni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-speedmax"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Závodní · Skate</span>
+          <h3>Speedmax 3D Skate</h3>
+          <p>Závodní skate. Stejná lyže, na jaké se jezdí Světový pohár.</p>
+          <div class="p-foot">
+            <span class="p-price">16&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Speedmax%203D%20Skate">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="zavodni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-speedmax-cl"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Závodní · Klasika</span>
+          <h3>Speedmax 3D Classic</h3>
+          <p>Závodní klasika s nejrychlejší skluznicí, jakou Fischer dělá.</p>
+          <div class="p-foot">
+            <span class="p-price">16&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Speedmax%203D%20Classic">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="zavodni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-rcs"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Výkonnostní · Skate</span>
+          <h3>RCS Skate</h3>
+          <p>Závodní geometrie za příznivější cenu. Nejlepší poměr výkonu a ceny.</p>
+          <div class="p-foot">
+            <span class="p-price">10&nbsp;490&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20RCS%20Skate">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="zavodni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-rcs-cl"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Výkonnostní · Klasika</span>
+          <h3>RCS Classic</h3>
+          <p>Výkonná klasika pro pravidelný trénink i závody Českého poháru.</p>
+          <div class="p-foot">
+            <span class="p-price">9&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20RCS%20Classic">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="sport">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-twinskin"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Sport · Pásy</span>
+          <h3>Twin Skin Power</h3>
+          <p>Klasika s mohérovými pásy — žádné mazání, jistý odraz za každého počasí.</p>
+          <div class="p-foot">
+            <span class="p-price">6&nbsp;490&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Twin%20Skin%20Power">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="sport">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-twinsport"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Sport · Pásy</span>
+          <h3>Twin Skin Sport</h3>
+          <p>Pohodovější střih pro kondiční ježdění bez starostí o servis.</p>
+          <div class="p-foot">
+            <span class="p-price">4&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Twin%20Skin%20Sport">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="sport">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-crown"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Turistika · Šupiny</span>
+          <h3>Sports Crown</h3>
+          <p>Šupinová klasika na víkendy a první kilometry ve stopě.</p>
+          <div class="p-foot">
+            <span class="p-price">3&nbsp;490&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Sports%20Crown">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="back">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-spider"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Backcountry</span>
+          <h3>Spider 62 Crown</h3>
+          <p>Široká lyže s ocelovými hranami. Mimo stopu, klidně s batohem.</p>
+          <div class="p-foot">
+            <span class="p-price">5&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Spider%2062%20Crown">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="back">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="sk-transalp"><use href="#i-ski"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Skialp</span>
+          <h3>Transalp 82 Carbon</h3>
+          <p>Lehký skialp na přechody Jizerek i Alp. Nahoru i dolů.</p>
+          <div class="p-foot">
+            <span class="p-price">13&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Transalp%2082%20Carbon">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="vybaveni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="bt-speedmax"><use href="#i-boot"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Boty · Závodní</span>
+          <h3>Speedmax Skate boty</h3>
+          <p>Karbonová skořepina, přesný přenos síly. Pro závodníky.</p>
+          <div class="p-foot">
+            <span class="p-price">12&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Speedmax%20Skate%20boty">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="vybaveni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="bt-rc5"><use href="#i-boot"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Boty · Combi</span>
+          <h3>RC5 Combi</h3>
+          <p>Univerzál na klasiku i skate. Nejčastější volba mých zákazníků.</p>
+          <div class="p-foot">
+            <span class="p-price">5&nbsp;790&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20RC5%20Combi">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="vybaveni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="bt-comfort"><use href="#i-boot"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Boty · Turistika</span>
+          <h3>XC Comfort Pro</h3>
+          <p>Teplá turistická bota se snadným obouváním. Pohodlí na celý den.</p>
+          <div class="p-foot">
+            <span class="p-price">2&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20XC%20Comfort%20Pro">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="vybaveni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="pl-speedmax"><use href="#i-pole"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Hole · Carbon</span>
+          <h3>Speedmax Carbon hole</h3>
+          <p>Tuhý karbon, minimální váha. Každý odpich se počítá.</p>
+          <div class="p-foot">
+            <span class="p-price">4&nbsp;990&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Speedmax%20Carbon%20hole">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="vybaveni">
+        <div class="p-img"><svg viewBox="0 0 200 150" class="pl-rc3"><use href="#i-pole"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Hole</span>
+          <h3>RC3 hole</h3>
+          <p>Spolehlivé tréninkové hole na klasiku i skate.</p>
+          <div class="p-foot">
+            <span class="p-price">1&nbsp;690&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20RC3%20hole">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="doplnky">
+        <div class="p-img"><svg viewBox="0 0 200 150"><use href="#i-jacket"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Oblečení</span>
+          <h3>Sportovní oblečení</h3>
+          <p>Funkční vrstvy na běžky i zimní trénink — od čepic po bundy.</p>
+          <div class="p-foot">
+            <span class="p-price"><small>od</small>890&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Oble%C4%8Den%C3%AD">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="product" data-cat="doplnky">
+        <div class="p-img"><svg viewBox="0 0 200 150"><use href="#i-wax"/></svg></div>
+        <div class="p-body">
+          <span class="p-tag">Servis</span>
+          <h3>Vosky &amp; servis</h3>
+          <p>Skluzové i stoupací vosky, kartáče, příslušenství. Poradím, co dává smysl.</p>
+          <div class="p-foot">
+            <span class="p-price"><small>od</small>250&nbsp;Kč</span>
+            <a class="p-cta" href="mailto:slechta.daniel@seznam.cz?subject=Popt%C3%A1vka%3A%20Vosky%20a%20servis">Poptat</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="catalog-note reveal">
+      <p>
+        Ceny jsou orientační podle aktuální kolekce Fischer — finální cenu
+        a skladovou dostupnost potvrdím na místě, po telefonu nebo e-mailem.
+        Délku a tvrdost lyže vždy ladím individuálně podle váhy, techniky
+        a terénu, kam jezdíte.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-ink" href="tel:+420777821149">777 821 149</a>
+        <a class="btn btn-red" href="mailto:slechta.daniel@seznam.cz">Napište mi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4. FISCHER PARTNERSTVÍ
+     ============================================================ -->
+<section class="fischer" id="fischer">
+  <div class="wrap">
+    <span class="eyebrow reveal">Oficiální partnerství</span>
+
+    <div class="fischer-grid" style="margin-top:3rem">
+      <div class="reveal">
+        <div class="fischer-mark">
+          <span class="tri" aria-hidden="true"></span>
+          <span>Fischer<small>Official Partner</small></span>
+        </div>
+      </div>
+
+      <div class="fischer-points">
+        <div class="fpoint reveal d1">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <h3>Přímý přístup</h3>
+            <p>Nakupujete přímo přes partnera značky — bez mezičlánků, bez čekání na to, „co objedná velkoobchod“.</p>
+          </div>
+        </div>
+        <div class="fpoint reveal d2">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <h3>Dostupnost produktů</h3>
+            <p>Aktuální kolekce i modely, které v běžných obchodech neseženete. Když Fischer něco vyrábí, dokážu to zajistit.</p>
+          </div>
+        </div>
+        <div class="fpoint reveal d3">
+          <span class="dot" aria-hidden="true"></span>
+          <div>
+            <h3>Závodní know-how</h3>
+            <p>Fischer znám z tratí, ne z ceníku. Vím, který model je marketing a který opravdu jede — a podle toho radím.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     5. KONTAKT & MÍSTO
+     ============================================================ -->
+<section class="contact" id="kontakt">
+  <div class="wrap">
+    <span class="eyebrow reveal">Kontakt</span>
+    <h2 class="section-title reveal">Přijďte. Zavolejte.<br>Napište.</h2>
+    <p class="lead reveal d1">
+      Obchod najdete přímo v Lučanech nad Nisou. Žádný e-shop,
+      žádná čekací linka — domluvíme se osobně.
+    </p>
+
+    <div class="contact-grid">
+      <div class="contact-list reveal d1">
+        <div class="citem">
+          <span class="clabel">Telefon</span>
+          <a class="cvalue" href="tel:+420777821149">777 821 149</a>
+        </div>
+        <div class="citem">
+          <span class="clabel">Adresa</span>
+          <span class="cvalue">Daniela Šlechty 776<br>468 71 Lučany nad Nisou</span>
+        </div>
+        <div class="citem">
+          <span class="clabel">E-mail</span>
+          <a class="cvalue" href="mailto:slechta.daniel@seznam.cz">slechta.daniel@seznam.cz</a>
+        </div>
+        <div class="citem">
+          <span class="clabel">Instagram</span>
+          <a class="cvalue" href="https://www.instagram.com/dan_slechta_fischer_ski" target="_blank" rel="noopener">@dan_slechta_fischer_ski</a>
+        </div>
+        <div style="margin-top:.5rem">
+          <a class="btn btn-red" href="mailto:slechta.daniel@seznam.cz">Napište mi</a>
+        </div>
+      </div>
+
+      <a class="map-card reveal d2"
+         href="https://www.google.com/maps/search/?api=1&query=Daniela+%C5%A0lechty+776%2C+Lu%C4%8Dany+nad+Nisou"
+         target="_blank" rel="noopener" aria-label="Otevřít adresu v Google Maps">
+        <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M-20,300 Q150,260 280,290 T620,250" stroke="rgba(244,248,250,.35)" stroke-width="14" fill="none"/>
+          <path d="M-20,300 Q150,260 280,290 T620,250" stroke="rgba(244,248,250,.12)" stroke-width="38" fill="none"/>
+          <path d="M120,-20 Q160,120 320,160 T520,420" stroke="rgba(244,248,250,.18)" stroke-width="8" fill="none"/>
+          <path d="M40,80 L110,40 L170,90 L230,50" stroke="rgba(244,248,250,.14)" stroke-width="3" fill="none"/>
+          <path d="M400,340 L460,300 L520,350 L580,310" stroke="rgba(244,248,250,.14)" stroke-width="3" fill="none"/>
+          <circle cx="180" cy="220" r="4" fill="rgba(244,248,250,.3)"/>
+          <circle cx="430" cy="130" r="4" fill="rgba(244,248,250,.3)"/>
+          <circle cx="490" cy="240" r="4" fill="rgba(244,248,250,.3)"/>
+        </svg>
+        <span class="pin" aria-hidden="true"></span>
+        <span class="map-label">Lučany nad Nisou</span>
+        <span class="map-sub">Jizerské hory · 10 minut od jablonecké přehrady</span>
+        <span class="map-cta">Otevřít v Google Maps</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PATIČKA
+     ============================================================ -->
+<footer>
+  <div class="wrap foot-row">
+    <span>© <span id="year">2026</span> Daniel Šlechta · Fischer Ski Partner · Lučany nad Nisou</span>
+    <span>
+      <a href="tel:+420777821149">777 821 149</a>
+      &nbsp;·&nbsp;
+      <a href="mailto:slechta.daniel@seznam.cz">slechta.daniel@seznam.cz</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.instagram.com/dan_slechta_fischer_ski" target="_blank" rel="noopener">Instagram</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   SCROLL REVEAL — IntersectionObserver
+   ============================================================ */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.18 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+/* ============================================================
+   POČÍTADLA STATISTIK — spustí se při scrollu do sekce
+   ============================================================ */
+(function(){
+  var counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+
+  function animate(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    var duration = 900;
+    var start = null;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      // ease-out
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    counters.forEach(function(el){
+      el.textContent = el.getAttribute('data-count');
+    });
+    return;
+  }
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if (entry.isIntersecting) {
+        animate(entry.target);
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.6 });
+
+  counters.forEach(function(el){ io.observe(el); });
+})();
+
+/* ============================================================
+   SNÍH V HERO — jemné částice, jen pár, žádný cirkus
+   ============================================================ */
+(function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+
+  var COUNT = 26;
+  for (var i = 0; i < COUNT; i++) {
+    var f = document.createElement('span');
+    f.className = 'flake';
+    var size = 2 + Math.random() * 3.5;            // 2–5.5 px
+    var left = Math.random() * 100;                 // %
+    var dur  = 9 + Math.random() * 14;              // 9–23 s
+    var delay = -Math.random() * dur;               // rozprostřít v čase
+    var drift = (Math.random() * 120 - 60).toFixed(0) + 'px';
+    f.style.width = size + 'px';
+    f.style.height = size + 'px';
+    f.style.left = left + '%';
+    f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+    f.style.animationDuration = dur + 's';
+    f.style.animationDelay = delay + 's';
+    f.style.setProperty('--drift', drift);
+    hero.appendChild(f);
+  }
+})();
+
+/* ============================================================
+   FILTR KATALOGU
+   ============================================================ */
+(function(){
+  var bar = document.querySelector('.filter-bar');
+  if (!bar) return;
+  bar.addEventListener('click', function(e){
+    var btn = e.target.closest('.fbtn');
+    if (!btn) return;
+    bar.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    document.querySelectorAll('.product').forEach(function(p){
+      p.style.display = (f === 'all' || p.getAttribute('data-cat') === f) ? '' : 'none';
+    });
+  });
+})();
+
+/* aktuální rok v patičce */
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
